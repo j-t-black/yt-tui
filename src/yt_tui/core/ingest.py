@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -52,6 +53,7 @@ def ingest(url: str, workdir: Path, sub_lang: str = "en") -> VideoMeta:
         raise IngestError("yt-dlp not found. Install with: brew install yt-dlp")
 
     workdir.mkdir(parents=True, exist_ok=True)
+    workdir = Path(tempfile.mkdtemp(prefix="run-", dir=workdir))
     cmd = [
         "yt-dlp",
         "--write-info-json",
